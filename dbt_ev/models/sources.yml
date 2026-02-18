@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: bronze
+    schema: bronze
+    tables:
+      - name: ev_registrations
+        description: "Raw EV registration data loaded from Washington State CSV. All columns stored as TEXT."

@@ -1,0 +1,18 @@
+name: "dbt_ev"
+version: "1.0.0"
+
+profile: "dbt_ev"
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  dbt_ev:
+    silver:
+      +schema: silver
+      +materialized: table
+    gold:
+      +schema: gold
+      +materialized: table

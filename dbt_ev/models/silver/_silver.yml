@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_ev_registrations
+    description: "Cleaned and typed EV registration data. Source of truth for downstream gold models."
+    columns:
+      - name: vin
+        description: "Vehicle Identification Number (first 10 characters)"
+        tests:
+          - not_null
+      - name: county
+        description: "County where the vehicle is registered"
+        tests:
+          - not_null
+      - name: city
+        description: "City where the vehicle is registered"
+      - name: state
+        description: "State (WA)"
+      - name: postal_code
+        description: "5-digit postal code (kept as string for leading zeros)"
+      - name: model_year
+        description: "Vehicle model year"
+        tests:
+          - not_null
+      - name: make
+        description: "Vehicle manufacturer (uppercased)"
+      - name: model
+        description: "Vehicle model name"
+      - name: ev_type
+        description: "Electric vehicle type (BEV or PHEV)"
+      - name: cafv_eligibility
+        description: "Clean Alternative Fuel Vehicle eligibility status"
+        tests:
+          - accepted_values:
+              values:
+                - "Clean Alternative Fuel Vehicle Eligible"
+                - "Eligibility unknown as battery range has not been researched"
+                - "Not eligible due to low battery range"
+      - name: dol_vehicle_id
+        description: "Unique Department of Licensing vehicle identifier"
+        tests:
+          - unique
+      - name: electric_range
+        description: "Electric range in miles"
+      - name: base_msrp
+        description: "Base manufacturer suggested retail price"
+      - name: legislative_district
+        description: "Legislative district number"
+      - name: latitude
+        description: "Latitude extracted from vehicle location point"
+      - name: longitude
+        description: "Longitude extracted from vehicle location point"
+      - name: electric_utility
+        description: "Electric utility provider"
+      - name: census_tract_2020
+        description: "2020 Census tract (kept as string for leading zeros)"

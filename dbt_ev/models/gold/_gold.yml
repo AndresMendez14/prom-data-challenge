@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: ev_registrations_per_year
+    description: "Total EV registrations grouped by model year."
+    columns:
+      - name: model_year
+        description: "Vehicle model year"
+      - name: total_registrations
+        description: "Number of registered EVs for that model year"
+
+  - name: top_10_models
+    description: "Top 10 EV models by total registration count."
+    columns:
+      - name: make
+        description: "Vehicle manufacturer"
+      - name: model
+        description: "Vehicle model name"
+      - name: registration_count
+        description: "Total registrations for this make/model"
+
+  - name: cafv_geographic_concentration
+    description: "Geographic concentration of CAFV-eligible vehicles by county and city."
+    columns:
+      - name: county
+        description: "County name"
+      - name: city
+        description: "City name"
+      - name: cafv_vehicle_count
+        description: "Number of CAFV-eligible vehicles in this county/city"
+
+  - name: yoy_change_by_county
+    description: "Year-over-year change in EV registrations by county."
+    columns:
+      - name: county
+        description: "County name"
+      - name: model_year
+        description: "Vehicle model year"
+      - name: registrations
+        description: "Total registrations for this county/year"
+      - name: prev_year_registrations
+        description: "Registrations from the previous model year"
+      - name: absolute_change
+        description: "Difference between current and previous year"
+      - name: pct_change
+        description: "Percentage change from previous year"

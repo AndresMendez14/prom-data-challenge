@@ -1,0 +1,12 @@
+dbt_ev:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('POSTGRES_HOST', 'localhost') }}"
+      port: "{{ env_var('POSTGRES_PORT', '5432') | int }}"
+      user: "{{ env_var('POSTGRES_USER', 'ev_user') }}"
+      pass: "{{ env_var('POSTGRES_PASSWORD', 'ev_password') }}"
+      dbname: "{{ env_var('POSTGRES_DB', 'ev_database') }}"
+      schema: public
+      threads: 4
