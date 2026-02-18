@@ -1,0 +1,43 @@
+version: "3.9"
+
+services:
+  airflow:
+    image: apache/airflow:2.8.1-python3.9
+    container_name: ev_airflow
+    environment:
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER:-ev_user}:${POSTGRES_PASSWORD:-ev_password}@postgres:5432/${POSTGRES_DB:-ev_database}
+      AIRFLOW__CORE__FERNET_KEY: ""
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: ${POSTGRES_USER:-ev_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-ev_database}
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ../src:/opt/airflow/src
+      - ../dbt_ev:/opt/airflow/dbt_ev
+      - ../data:/opt/airflow/data
+      - ../requirements.txt:/opt/airflow/requirements.txt
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    entrypoint: >
+      bash -c "
+        pip install -r /opt/airflow/requirements.txt &&
+        airflow db migrate &&
+        airflow users create --username admin --password admin --firstname Admin --lastname User --role Admin --email admin@example.com || true &&
+        airflow scheduler &
+        airflow webserver
+      "
+    networks:
+      - default
+
+networks:
+  default:
+    name: prom-data-challenge_default
+    external: true
