@@ -17,7 +17,6 @@ cleaned as (
         trim(ev_type)                                       as ev_type,
         trim(cafv_eligibility)                              as cafv_eligibility,
         cast(nullif(trim(electric_range), '') as integer)    as electric_range,
-        cast(nullif(trim(base_msrp), '') as numeric)        as base_msrp,
         cast(nullif(trim(legislative_district), '') as integer) as legislative_district,
         cast(nullif(trim(dol_vehicle_id), '') as bigint)    as dol_vehicle_id,
         -- Extract latitude and longitude from "POINT (lng lat)" format

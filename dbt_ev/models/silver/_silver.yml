@@ -42,8 +42,6 @@ models:
           - unique
       - name: electric_range
         description: "Electric range in miles"
-      - name: base_msrp
-        description: "Base manufacturer suggested retail price"
       - name: legislative_district
         description: "Legislative district number"
       - name: latitude

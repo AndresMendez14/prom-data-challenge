@@ -24,7 +24,6 @@ CREATE TABLE bronze.ev_registrations (
     ev_type                 TEXT,
     cafv_eligibility        TEXT,
     electric_range          TEXT,
-    base_msrp               TEXT,
     legislative_district    TEXT,
     dol_vehicle_id          TEXT,
     vehicle_location        TEXT,
