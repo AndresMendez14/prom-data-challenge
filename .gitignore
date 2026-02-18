@@ -24,3 +24,4 @@ data/
 dbt_ev/target/
 dbt_ev/logs/
 dbt_ev/dbt_packages/
+dbt_ev/.user.yml
