@@ -13,9 +13,6 @@ venv/
 # Data
 data/
 
-# Visualization output
-visualizations/output/
-
 # OS
 .DS_Store
 
