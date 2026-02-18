@@ -1,4 +1,4 @@
-.PHONY: setup extract load transform test visualize run clean
+.PHONY: setup extract load transform test run clean
 
 setup:
 	docker compose up -d
@@ -16,10 +16,7 @@ transform:
 test:
 	cd dbt_ev && dbt test
 
-visualize:
-	python visualizations/generate_charts.py
-
-run: extract load transform test visualize
+run: extract load transform test
 	@echo "Pipeline completed successfully."
 
 clean:

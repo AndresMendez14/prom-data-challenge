@@ -6,3 +6,6 @@
 CREATE SCHEMA IF NOT EXISTS bronze;
 CREATE SCHEMA IF NOT EXISTS silver;
 CREATE SCHEMA IF NOT EXISTS gold;
+
+-- Separate database for Airflow metadata
+CREATE DATABASE airflow_metadata;

@@ -1,0 +1,58 @@
+version: "3.9"
+
+services:
+  airflow-init:
+    image: apache/airflow:2.8.1-python3.9
+    container_name: ev_airflow_init
+    environment:
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER:-ev_user}:${POSTGRES_PASSWORD:-ev_password}@ev_postgres:5432/airflow_metadata
+      AIRFLOW__CORE__FERNET_KEY: ""
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        airflow db init &&
+        airflow users create --username admin --password admin --firstname Admin --lastname User --role Admin --email admin@example.com || true
+    networks:
+      - default
+
+  airflow:
+    image: apache/airflow:2.8.1-python3.9
+    container_name: ev_airflow
+    restart: on-failure
+    environment:
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER:-ev_user}:${POSTGRES_PASSWORD:-ev_password}@ev_postgres:5432/airflow_metadata
+      AIRFLOW__CORE__FERNET_KEY: ""
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      POSTGRES_HOST: ev_postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: ${POSTGRES_USER:-ev_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-ev_database}
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ../src:/opt/airflow/src
+      - ../dbt_ev:/opt/airflow/dbt_ev
+      - ../data:/opt/airflow/data
+      - ../requirements.txt:/opt/airflow/pip-requirements.txt
+    ports:
+      - "8080:8080"
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        pip install --quiet -r /opt/airflow/pip-requirements.txt &&
+        airflow scheduler &
+        exec airflow webserver
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+    networks:
+      - default
+
+networks:
+  default:
+    name: prom-data-challenge_default
+    external: true
