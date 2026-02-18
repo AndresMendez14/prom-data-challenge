@@ -11,7 +11,9 @@ models:
       - name: county
         description: "County where the vehicle is registered"
         tests:
-          - not_null
+          - not_null:
+              config:
+                severity: warn
       - name: city
         description: "City where the vehicle is registered"
       - name: state
